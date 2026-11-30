@@ -1,4 +1,4 @@
-# AGENTS.md — Klymb Development Rules
+# AGENTS.md — Crest Development Rules
 
 Every AI agent working on this project MUST read and follow these rules before writing any code or migration.
 
@@ -6,9 +6,9 @@ Every AI agent working on this project MUST read and follow these rules before w
 
 ## 1. Architecture Boundaries
 
-1. **Ledger-only KP accounting.** Never write or update a KP balance column. All KP changes are append-only rows in `kp_ledger`. Balances are derived (SUM over ledger).
-2. **No scoring logic in the client.** The iOS app displays KP; it never calculates or awards it. All scoring happens server-side in Postgres functions.
-3. **Server is authoritative.** The client may preview estimated KP for UX, but must label it as an estimate and never persist it.
+1. **Ledger-only CP accounting.** Never write or update a CP balance column. All CP changes are append-only rows in `kp_ledger`. Balances are derived (SUM over ledger).
+2. **No scoring logic in the client.** The iOS app displays CP; it never calculates or awards it. All scoring happens server-side in Postgres functions.
+3. **Server is authoritative.** The client may preview estimated CP for UX, but must label it as an estimate and never persist it.
 
 ## 2. Database Rules
 
@@ -49,5 +49,5 @@ Every AI agent working on this project MUST read and follow these rules before w
 
 19. **Branch per task.** Each prompt/task = one git branch = one PR.
 20. **Test before merge.** Backend: `supabase db reset && supabase test db`. iOS: build and run on a real device or simulator.
-21. **[REVIEW] tags mean line-by-line review.** These prompts touch security or KP logic. Read every line of the diff.
+21. **[REVIEW] tags mean line-by-line review.** These prompts touch security or CP logic. Read every line of the diff.
 22. **[YOU] tags mean manual action.** These require Xcode, Apple portal, or Supabase dashboard — not automatable by agents.

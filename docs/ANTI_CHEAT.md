@@ -1,4 +1,4 @@
-# Klymb Anti-Cheat — Threat Model & Enforcement
+# Crest Anti-Cheat — Threat Model & Enforcement
 
 > **Version:** 0.1 (MVP)
 > **Last updated:** 2026-11-21
@@ -13,7 +13,7 @@
 2. **Server is the only authority.** The client submits data; the server validates, scores, and enforces.
 3. **Defense in depth.** No single check stops all abuse. Layer detection, rate limits, caps, and human review.
 4. **Transparent consequences.** Users see "Under review" — never "You cheated." Provide an appeal path.
-5. **Err toward false negatives over false positives.** A cheater earning a few extra KP is less damaging than a legitimate user losing trust in the platform.
+5. **Err toward false negatives over false positives.** A cheater earning a few extra CP is less damaging than a legitimate user losing trust in the platform.
 
 ---
 
@@ -21,7 +21,7 @@
 
 ### T1 — Fake HealthKit Writes
 
-**Description:** iOS allows any app (or the user via Apple Health) to write samples to HealthKit. A user can install a third-party app that writes fake steps, runs, or workouts to HealthKit, which Klymb then reads as "verified" data.
+**Description:** iOS allows any app (or the user via Apple Health) to write samples to HealthKit. A user can install a third-party app that writes fake steps, runs, or workouts to HealthKit, which Crest then reads as "verified" data.
 
 **Detection Rules:**
 
@@ -40,31 +40,31 @@
 - T1-R2: Auto-classify, no flag
 - T1-R3 to T1-R7: Accept sample, run `evaluate_activity_flags()`, flag in `activity_flags` table
 
-**KP Consequence:**
-- HIGH severity → KP held immediately (revoke ledger row inserted)
-- MEDIUM severity → KP awarded but activity marked for batch review
+**CP Consequence:**
+- HIGH severity → CP held immediately (revoke ledger row inserted)
+- MEDIUM severity → CP awarded but activity marked for batch review
 
 **User-Facing Message:**
-- "This activity is under review. KP will be confirmed after verification."
+- "This activity is under review. CP will be confirmed after verification."
 - Activity shown with a neutral ⏳ indicator, never ❌ or accusatory language
 
 **Appeal Path:**
 - Contact support via email (Settings → Support)
 - Include flag ID and activity details
-- Admin reviews in `activity_flags` table, can approve (reinstate KP) or confirm (keep revoked)
+- Admin reviews in `activity_flags` table, can approve (reinstate CP) or confirm (keep revoked)
 
 ---
 
 ### T2 — Manual Entry Abuse
 
-**Description:** Users flood manual entries (water, workout, mindfulness) to farm KP at the lower rate but in high volume.
+**Description:** Users flood manual entries (water, workout, mindfulness) to farm CP at the lower rate but in high volume.
 
 **Detection Rules:**
 
 | Rule ID | Check | Threshold | Severity |
 |---|---|---|---|
 | T2-R1 | Manual entries per day | > 20 manual entries in one calendar day | MEDIUM |
-| T2-R2 | Manual-only user, high KP | User has 0 verified activities but > 100 manual KP in 7 days | LOW (monitoring) |
+| T2-R2 | Manual-only user, high CP | User has 0 verified activities but > 100 manual CP in 7 days | LOW (monitoring) |
 | T2-R3 | Rapid-fire manual entries | > 5 manual entries within 2 minutes | MEDIUM |
 | T2-R4 | Manual workout duration | Single manual workout > 240 minutes | MEDIUM |
 | T2-R5 | Manual water volume | Single manual water entry > 2,000 ml | MEDIUM |
@@ -75,9 +75,9 @@
 - T2-R1, T2-R3: Flag for review; do not auto-revoke (caps already limit damage)
 - T2-R4 to T2-R6: Reject at `submit_activities` with reason `'exceeds_manual_limit'`
 
-**KP Consequence:**
-- Manual caps already limit earning to ~75 KP/day from manual entries alone
-- Flagged activities: KP held pending review only if pattern is repeated (3+ flagged days in 7 days)
+**CP Consequence:**
+- Manual caps already limit earning to ~75 CP/day from manual entries alone
+- Flagged activities: CP held pending review only if pattern is repeated (3+ flagged days in 7 days)
 
 **User-Facing Message:**
 - Rejection: "This entry exceeds the daily limit for manual logging."
@@ -89,7 +89,7 @@
 
 ### T3 — Duplicate Submission
 
-**Description:** Client submits the same HealthKit sample multiple times (bug or intentional) to earn KP twice.
+**Description:** Client submits the same HealthKit sample multiple times (bug or intentional) to earn CP twice.
 
 **Detection Rules:**
 
@@ -104,9 +104,9 @@
 - T3-R2: `ON CONFLICT DO NOTHING` on `kp_ledger.idempotency_key` — scoring is idempotent
 - T3-R3: Flag for review (legitimate case: two devices recording same walk)
 
-**KP Consequence:**
-- T3-R1/R2: 0 additional KP (structural prevention, no flag needed)
-- T3-R3: KP awarded for first, flagged for review on subsequent
+**CP Consequence:**
+- T3-R1/R2: 0 additional CP (structural prevention, no flag needed)
+- T3-R3: CP awarded for first, flagged for review on subsequent
 
 **User-Facing Message:**
 - Duplicate: shown as "Already synced" with ✓ in sync status
@@ -118,7 +118,7 @@
 
 ### T4 — Replayed Requests
 
-**Description:** Attacker captures a valid `submit_activities` API request and replays it to earn KP again.
+**Description:** Attacker captures a valid `submit_activities` API request and replays it to earn CP again.
 
 **Detection Rules:**
 
@@ -133,7 +133,7 @@
 - T4-R2: Return HTTP 429 with `Retry-After` header. Log the event.
 - T4-R3: Accept (dedup handles it) but log for monitoring
 
-**KP Consequence:** None (structural dedup prevents double-earning)
+**CP Consequence:** None (structural dedup prevents double-earning)
 
 **User-Facing Message:**
 - Rate limit: "You're syncing too fast. Please wait a moment."
@@ -145,7 +145,7 @@
 
 ### T5 — Multiple Accounts
 
-**Description:** User creates multiple accounts to earn KP on each and dominate leaderboards, or to get fresh streak freezes.
+**Description:** User creates multiple accounts to earn CP on each and dominate leaderboards, or to get fresh streak freezes.
 
 **Detection Rules:**
 
@@ -159,8 +159,8 @@
 - T5-R1/R2: Flag both accounts for admin review
 - T5-R3: Monitor only (legitimate users may share devices in family)
 
-**KP Consequence:**
-- HIGH: Both accounts flagged, KP held on the newer account pending review
+**CP Consequence:**
+- HIGH: Both accounts flagged, CP held on the newer account pending review
 - Admin can ban the duplicate account
 
 **User-Facing Message:**
@@ -172,7 +172,7 @@
 
 ### T6 — Time Manipulation
 
-**Description:** User changes their device clock to submit activities in the future (pre-earning tomorrow's KP) or far past (outside late-sync window to bypass caps on a different day).
+**Description:** User changes their device clock to submit activities in the future (pre-earning tomorrow's CP) or far past (outside late-sync window to bypass caps on a different day).
 
 **Detection Rules:**
 
@@ -189,9 +189,9 @@
 - T6-R3: Flag for review
 - T6-R4: `set_city` RPC enforces 30-day limit server-side
 
-**KP Consequence:**
-- Rejections: 0 KP
-- Flags: KP held pending review
+**CP Consequence:**
+- Rejections: 0 CP
+- Flags: CP held pending review
 
 **User-Facing Message:**
 - Future: "This activity has a future timestamp and cannot be recorded."
@@ -226,7 +226,7 @@
 
 **Reference: Human Performance Limits**
 
-| Metric | Elite Athlete | Casual Fit Person | Klymb Threshold |
+| Metric | Elite Athlete | Casual Fit Person | Crest Threshold |
 |---|---|---|---|
 | Steps per hour | ~10,000 (running) | ~5,000 (brisk walk) | 15,000 |
 | Running speed (sustained) | 20 km/h (marathon pace) | 10 km/h | 25 km/h |
@@ -237,10 +237,10 @@
 > **⚠️ ASSUMPTION — Thresholds are set generously to avoid flagging elite athletes. The system is designed to catch egregious fakes, not edge cases. We can tighten these post-launch based on data.**
 
 **Server-Side Enforcement:**
-- HIGH severity: KP held immediately
-- MEDIUM severity: KP awarded, flagged for batch review
+- HIGH severity: CP held immediately
+- MEDIUM severity: CP awarded, flagged for batch review
 
-**KP Consequence:**
+**CP Consequence:**
 - HIGH: Revoke ledger row inserted immediately
 - MEDIUM: Held only if 3+ medium flags in 7 days
 
@@ -272,9 +272,9 @@
 - Rejections return structured error codes, never internal details
 - T8-R7: Temporary 15-minute cooldown + flag
 
-**KP Consequence:**
-- Rate limited calls: 0 KP (request rejected)
-- Burst pattern: all KP from that burst held for review
+**CP Consequence:**
+- Rate limited calls: 0 CP (request rejected)
+- Burst pattern: all CP from that burst held for review
 
 **User-Facing Message:**
 - Rate limit: "You've reached the sync limit. Please try again later."
@@ -286,10 +286,10 @@
 
 ## 3. Severity Levels & Automated Actions
 
-| Severity | Automated Action | KP Impact | Review Timeline |
+| Severity | Automated Action | CP Impact | Review Timeline |
 |---|---|---|---|
-| **HIGH** | Flag created, revoke ledger row inserted immediately | KP held (negative ledger entry) | Admin reviews within 48h |
-| **MEDIUM** | Flag created, KP awarded normally | KP at risk (held only if 3+ medium flags in 7 days) | Batch review weekly |
+| **HIGH** | Flag created, revoke ledger row inserted immediately | CP held (negative ledger entry) | Admin reviews within 48h |
+| **MEDIUM** | Flag created, CP awarded normally | CP at risk (held only if 3+ medium flags in 7 days) | Batch review weekly |
 | **LOW** | Logged for monitoring, no flag | No impact | Monthly pattern review |
 
 ---
@@ -310,7 +310,7 @@ trust_score = 100
 |---|---|---|
 | 80–100 | **Trusted** | Normal operation |
 | 50–79 | **Watch** | Increased monitoring, all activities run full flag evaluation |
-| 20–49 | **Restricted** | Manual entries disabled, all KP from new activities held for 24h |
+| 20–49 | **Restricted** | Manual entries disabled, all CP from new activities held for 24h |
 | 0–19 | **Suspended** | Account flagged for admin review, excluded from leaderboards |
 
 - Trust score is **never shown to the user** (internal metric only)
@@ -406,13 +406,13 @@ rate_limits (
 **Flag statuses:**
 - `open` — newly created, awaiting review
 - `auto_resolved` — automatically closed after 48h with no corroborating flags
-- `resolved_approved` — admin confirmed as false positive, KP reinstated
-- `resolved_confirmed` — admin confirmed as genuine flag, KP remains revoked
+- `resolved_approved` — admin confirmed as false positive, CP reinstated
+- `resolved_confirmed` — admin confirmed as genuine flag, CP remains revoked
 
 **Auto-resolution rules:**
 - MEDIUM flags with no other flags in 7 days → auto-resolve after 48h
 - HIGH flags → never auto-resolve, require admin action
-- On resolution: if KP was held, insert `reinstate` ledger row
+- On resolution: if CP was held, insert `reinstate` ledger row
 
 ---
 
@@ -425,14 +425,14 @@ rate_limits (
 | "You cheated" | "This activity is under review" |
 | "Suspicious activity detected" | "We noticed something unusual" |
 | "Your account is flagged" | "Your account is being verified" |
-| "Penalty applied" | "KP adjusted pending review" |
+| "Penalty applied" | "CP adjusted pending review" |
 | "Fake data" | "Unusual activity pattern" |
 
 ### UI Treatment
 
 - Flagged activities show a neutral ⏳ clock icon
-- Held KP shown as "Pending: X KP" in a muted color (not red)
-- Reinstated KP shown with ✓ and brief celebration
+- Held CP shown as "Pending: X CP" in a muted color (not red)
+- Reinstated CP shown with ✓ and brief celebration
 - Confirmed revokes shown as "Adjusted" with no further detail
 - **Never show the flag rule or threshold** that triggered it (prevents gaming)
 
@@ -445,8 +445,8 @@ rate_limits (
 3. Settings → Support → email link with pre-filled subject: "Activity Review Request — [flag_id]"
 4. Admin reviews in `activity_flags` table
 5. Admin actions:
-   - **Approve** → flag status = `resolved_approved`, reinstate KP via ledger row
-   - **Confirm** → flag status = `resolved_confirmed`, KP stays revoked
+   - **Approve** → flag status = `resolved_approved`, reinstate CP via ledger row
+   - **Confirm** → flag status = `resolved_confirmed`, CP stays revoked
    - **Ban** → user account suspended, excluded from all leaderboards
 6. User receives email notification of resolution (post-MVP: in-app notification)
 
