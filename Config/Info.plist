@@ -7,9 +7,9 @@
 	<key>SUPABASE_ANON_KEY</key>
 	<string>$(SUPABASE_ANON_KEY)</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Klymb reads your steps, running/walking distance, workouts, sleep, hydration, and mindfulness sessions from Apple Health to award verified Klymb Points on leaderboards.</string>
+	<string>Crest reads your steps, running/walking distance, workouts, sleep, hydration, and mindfulness sessions from Apple Health to award verified Crest Points on leaderboards.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Klymb does not write health metrics without your explicit permission.</string>
+	<string>Crest does not write health metrics without your explicit permission.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

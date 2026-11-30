@@ -1,4 +1,4 @@
-# Klymb — Design System
+# Crest — Design System
 
 > **Version:** 0.1 (MVP)
 > **Last updated:** 2026-11-21
@@ -9,7 +9,7 @@
 
 ## 1. Design Philosophy
 
-Klymb is a **game**, not a health app. Every pixel should feel like a **premium competitive gaming platform** — think Valorant's UI meets Apple Fitness+ 's polish, wrapped in a dark, moody aesthetic with one electric accent color that screams energy.
+Crest is a **game**, not a health app. Every pixel should feel like a **premium competitive gaming platform** — think Valorant's UI meets Apple Fitness+ 's polish, wrapped in a dark, moody aesthetic with one electric accent color that screams energy.
 
 ### Design Pillars
 
@@ -44,12 +44,12 @@ Klymb is a **game**, not a health app. Every pixel should feel like a **premium 
 
 | Token | Value | Usage |
 |---|---|---|
-| **`accent.primary`** | **`#00E5FF`** (Electric Cyan) | Primary actions, KP numbers, active states, the "Klymb" color |
+| **`accent.primary`** | **`#00E5FF`** (Electric Cyan) | Primary actions, CP numbers, active states, the "Crest" color |
 | `accent.primaryMuted` | `#00E5FF` at 20% opacity | Accent backgrounds, selected states |
 | `accent.secondary` | `#7B61FF` (Vivid Purple) | Secondary highlights, team badges, challenges |
 | `semantic.success` | `#00D68F` | Verified badges, completed states, positive rank change |
 | `semantic.warning` | `#FFB800` | Streak flame, pending states, caution |
-| `semantic.error` | `#FF3D71` | Errors, revoked KP, negative rank change |
+| `semantic.error` | `#FF3D71` | Errors, revoked CP, negative rank change |
 | `semantic.info` | `#00B4D8` | Informational banners, tips |
 
 ### 2.3 Rank Colors (for leaderboard tiers — post-MVP, but tokens defined now)
@@ -66,14 +66,14 @@ Klymb is a **game**, not a health app. Every pixel should feel like a **premium 
 
 | Token | Gradient | Usage |
 |---|---|---|
-| `gradient.accent` | `#00E5FF` → `#7B61FF` (45°) | CTA buttons, KP counter glow, achievement unlock |
+| `gradient.accent` | `#00E5FF` → `#7B61FF` (45°) | CTA buttons, CP counter glow, achievement unlock |
 | `gradient.fire` | `#FF6B00` → `#FFB800` (vertical) | Streak flame, hot streaks |
 | `gradient.card` | `#1E1E32` → `#141420` (vertical) | Card backgrounds (subtle depth) |
 | `gradient.rank` | `#FFD700` → `#FF6B00` (45°) | Rank-up celebration |
 
 ### 2.5 Dark Mode Default
 
-Klymb launches in **dark mode by default**. Light mode is supported for accessibility but dark is the brand identity. The app respects the system setting but defaults to dark on first launch if the system is set to "automatic."
+Crest launches in **dark mode by default**. Light mode is supported for accessibility but dark is the brand identity. The app respects the system setting but defaults to dark on first launch if the system is set to "automatic."
 
 ---
 
@@ -83,11 +83,11 @@ Klymb launches in **dark mode by default**. Light mode is supported for accessib
 
 | Weight | iOS Font | Usage |
 |---|---|---|
-| **Bold** | SF Pro Display Bold | Large titles, KP numbers, rank numbers |
+| **Bold** | SF Pro Display Bold | Large titles, CP numbers, rank numbers |
 | **Semibold** | SF Pro Text Semibold | Section headers, button labels, emphasis |
 | **Medium** | SF Pro Text Medium | Body text, card titles |
 | **Regular** | SF Pro Text Regular | Body, descriptions, metadata |
-| **Monospaced** | SF Mono Medium | KP counters (for alignment during count-up animation) |
+| **Monospaced** | SF Mono Medium | CP counters (for alignment during count-up animation) |
 
 SF Pro is the system font — no custom fonts needed, guaranteed availability, excellent Dynamic Type support.
 
@@ -95,7 +95,7 @@ SF Pro is the system font — no custom fonts needed, guaranteed availability, e
 
 | Token | Size (default) | Weight | Line Height | Usage |
 |---|---|---|---|---|
-| `title.hero` | 48pt | Bold | 1.1 | KP total on Home screen |
+| `title.hero` | 48pt | Bold | 1.1 | CP total on Home screen |
 | `title.large` | 34pt | Bold | 1.15 | Screen titles |
 | `title.medium` | 28pt | Bold | 1.2 | Section headers |
 | `title.small` | 22pt | Semibold | 1.25 | Card titles, modal headers |
@@ -104,8 +104,8 @@ SF Pro is the system font — no custom fonts needed, guaranteed availability, e
 | `body.small` | 15pt | Regular | 1.4 | Secondary body text |
 | `caption` | 13pt | Medium | 1.3 | Metadata, timestamps, labels |
 | `caption.small` | 11pt | Regular | 1.2 | Footnotes, fine print |
-| `kp.counter` | 48pt | Bold Mono | 1.0 | Animated KP count-up |
-| `kp.inline` | 17pt | Semibold Mono | 1.0 | KP values in lists/cards |
+| `kp.counter` | 48pt | Bold Mono | 1.0 | Animated CP count-up |
+| `kp.inline` | 17pt | Semibold Mono | 1.0 | CP values in lists/cards |
 | `rank.number` | 22pt | Bold Mono | 1.0 | Rank numbers in leaderboard |
 
 ### 3.3 Dynamic Type Support
@@ -205,7 +205,7 @@ Dark mode uses **border glow** instead of traditional shadows:
 | Rank down arrow | `arrow.down.circle.fill` | Tinted `semantic.error` |
 | Verified badge | `checkmark.seal.fill` | Tinted `semantic.success` |
 | Pending/flagged | `clock.fill` | Tinted `text.secondary` |
-| KP symbol | `k.circle.fill` | Custom or `bitcoinsign.circle.fill` as placeholder |
+| CP symbol | `k.circle.fill` | Custom or `bitcoinsign.circle.fill` as placeholder |
 | Team | `person.3.fill` | |
 | Friends | `person.2.fill` | |
 
@@ -225,12 +225,12 @@ Dark mode uses **border glow** instead of traditional shadows:
 
 ### 6.2 Core Animations
 
-#### KP Count-Up
+#### CP Count-Up
 
-The signature animation. When KP changes, the number "rolls" up from old value to new value.
+The signature animation. When CP changes, the number "rolls" up from old value to new value.
 
 ```
-Duration: 0.8s (or 1.2s for large differences > 100 KP)
+Duration: 0.8s (or 1.2s for large differences > 100 CP)
 Easing: ease-out (fast start, slow finish — feels like momentum)
 Font: kp.counter (monospaced so digits don't shift)
 Color: accent.primary with subtle pulse glow at the end
@@ -268,7 +268,7 @@ Reduce Motion fallback: Static flame icon (no flicker)
 Step 1: Lock icon shatters (0.3s)
 Step 2: Achievement icon fades in with scale-up from 0.5× to 1.0× (0.4s spring)
 Step 3: Accent glow ring (0.3s)
-Step 4: "+100 KP" floats up and fades (0.5s)
+Step 4: "+100 CP" floats up and fades (0.5s)
 Reduce Motion fallback: Cross-dissolve from locked to unlocked state
 ```
 
@@ -284,7 +284,7 @@ Reduce Motion fallback: Cross-dissolve (0.2s)
 #### Pull to Refresh
 
 ```
-Over-scroll: Custom Klymb spinner (rotating accent ring)
+Over-scroll: Custom Crest spinner (rotating accent ring)
 Syncing: Ring pulses
 Complete: Checkmark morphs from ring (0.3s)
 ```
@@ -297,7 +297,7 @@ Complete: Checkmark morphs from ring (0.3s)
 | `anim.fast` | 0.2s | ease-out | Button presses, state changes |
 | `anim.default` | 0.3s | ease-in-out | Standard transitions |
 | `anim.medium` | 0.5s | ease-out | Cards expanding, reveals |
-| `anim.slow` | 0.8s | ease-out | KP count-up, celebrations |
+| `anim.slow` | 0.8s | ease-out | CP count-up, celebrations |
 | `anim.spring` | — | spring(response: 0.4, dampingFraction: 0.75) | Interactive, bouncy elements |
 
 ---
@@ -306,7 +306,7 @@ Complete: Checkmark morphs from ring (0.3s)
 
 | Event | Haptic Type | iOS API |
 |---|---|---|
-| KP earned | `.success` | `UINotificationFeedbackGenerator` |
+| CP earned | `.success` | `UINotificationFeedbackGenerator` |
 | Rank up | `.success` + custom pattern | `UINotificationFeedbackGenerator` → `CHHapticEngine` burst |
 | Rank down | `.warning` | `UINotificationFeedbackGenerator` |
 | Achievement unlocked | Heavy impact + success | `UIImpactFeedbackGenerator(.heavy)` → `.success` |
@@ -330,7 +330,7 @@ Complete: Checkmark morphs from ring (0.3s)
 
 ### 8.1 Voice Characteristics
 
-| Attribute | Klymb Voice |
+| Attribute | Crest Voice |
 |---|---|
 | **Personality** | Competitive friend — pushes you but celebrates with you |
 | **Tone** | Energetic, direct, slightly cocky — never corporate or clinical |
@@ -342,27 +342,27 @@ Complete: Checkmark morphs from ring (0.3s)
 
 | Context | ❌ Don't | ✅ Do |
 |---|---|---|
-| Earning KP | "You have been awarded 80 Klymb Points for your walking activity." | "**+80 KP** — nice walk." |
+| Earning CP | "You have been awarded 80 Crest Points for your walking activity." | "**+80 CP** — nice walk." |
 | Streak | "You have maintained a 7-day activity streak. Congratulations." | "**7-day streak 🔥** You're on fire. Don't stop now." |
 | Overtaken | "Another user has surpassed your position on the leaderboard." | "**@ravi just passed you.** Time to take it back." |
 | Rank up | "Your rank has improved to #12." | "**#12 in Bangalore.** You climbed 3 spots today." |
-| Challenge | "A new daily challenge is available for you to participate in." | "**New challenge: 10K steps today.** 50 KP if you crush it." |
+| Challenge | "A new daily challenge is available for you to participate in." | "**New challenge: 10K steps today.** 50 CP if you crush it." |
 | Empty leaderboard | "There are no entries to display." | "**No one's here yet.** Be the first to claim #1." |
 | Error | "An error occurred. Please try again." | "**Something broke.** We're on it. Try again?" |
 | Streak broken | "Your streak has ended." | "**Streak lost.** It happens. Start a new one today." |
 | Manual entry | "Please enter the quantity manually." | "**Quick log** — tap to record." |
 | Offline | "No internet connection detected." | "**You're offline.** We'll sync when you're back." |
-| Achievement | "Achievement unlocked: First Steps" | "**First Steps unlocked! 🏆** +50 KP. The climb begins." |
-| Onboarding welcome | "Welcome to Klymb health tracking application." | "**Your city is watching.** Let's see what you've got." |
-| KP cap hit | "Daily limit reached for this habit." | "**Maxed out for today.** Come back stronger tomorrow." |
+| Achievement | "Achievement unlocked: First Steps" | "**First Steps unlocked! 🏆** +50 CP. The climb begins." |
+| Onboarding welcome | "Welcome to Crest health tracking application." | "**Your city is watching.** Let's see what you've got." |
+| CP cap hit | "Daily limit reached for this habit." | "**Maxed out for today.** Come back stronger tomorrow." |
 
 ### 8.3 Number Formatting
 
 | Type | Format | Example |
 |---|---|---|
-| KP (small) | No separator | 847 |
-| KP (large) | Comma separator | 12,450 |
-| KP change | Signed, bold | **+80**, **−150** |
+| CP (small) | No separator | 847 |
+| CP (large) | Comma separator | 12,450 |
+| CP change | Signed, bold | **+80**, **−150** |
 | Rank | Hash prefix, bold | **#12** |
 | Rank change | Arrow + number, colored | ↑3 (green), ↓1 (red), — (gray) |
 | Streak | Number + flame | 15 🔥 |
@@ -454,13 +454,13 @@ Color: accent.primary
 Animation: Rolling count-up (see §6.2)
 Prefix: "+" for gains (semantic.success), "−" for losses (semantic.error)
 Glow: subtle accent.primary shadow on home counter
-Accessibility label: "1,247 Klymb Points earned today"
+Accessibility label: "1,247 Crest Points earned today"
 ```
 
 ### 9.7 LeaderboardRow
 
 ```
-Layout: [RankBadge] [Avatar] [Username + City] [KP] [RankChange]
+Layout: [RankBadge] [Avatar] [Username + City] [CP] [RankChange]
 Height: 64pt
 Background: background.secondary (or accent.primaryMuted for "my row")
 Border-bottom: 1pt border.subtle
@@ -479,7 +479,7 @@ Layout: Vertical — [Icon + Title] [Progress bar] [Reward] [Time remaining]
 Background: Card style with gradient.card
 Corner radius: radius.xl
 Progress bar: accent.primary fill on background.tertiary track, rounded caps
-Reward badge: accent.secondary pill with KP amount
+Reward badge: accent.secondary pill with CP amount
 Status indicator:
   - Active: accent.primary dot
   - Upcoming: text.secondary dot
@@ -511,7 +511,7 @@ Types:
   - Success: semantic.success icon (checkmark.circle.fill)
   - Error: semantic.error icon (xmark.circle.fill)
   - Info: semantic.info icon (info.circle.fill)
-  - KP earned: accent.primary icon (k.circle.fill) + "+80 KP" text
+  - CP earned: accent.primary icon (k.circle.fill) + "+80 CP" text
 Accessibility: Announced via VoiceOver as notification
 ```
 
@@ -526,7 +526,7 @@ CTA: PrimaryButton or SecondaryButton
 Examples:
   - No friends: person.2.slash, "No friends yet", "Find people to compete with", [Find Friends]
   - No challenges: flag.slash, "No active challenges", "New challenges drop daily", [Browse Challenges]
-  - Empty leaderboard: trophy.fill, "No one's here yet", "Be the first to earn KP today", [Start Tracking]
+  - Empty leaderboard: trophy.fill, "No one's here yet", "Be the first to earn CP today", [Start Tracking]
 ```
 
 ### 9.12 ErrorState
@@ -586,7 +586,7 @@ Fallback: First letter of username on accent.primary circle
 | Grouped related content | `.accessibilityElement(children: .combine)` for card components |
 | Reading order matches visual hierarchy | Use `.accessibilitySortPriority()` where needed |
 | Custom actions for complex components | Leaderboard row: "View profile", "Add friend" |
-| State announcements | KP changes: `.accessibilityAnnouncement("Plus 80 Klymb Points")` |
+| State announcements | CP changes: `.accessibilityAnnouncement("Plus 80 Crest Points")` |
 | Decorative elements hidden | `.accessibilityHidden(true)` for glows, particles, decorative icons |
 | Images have descriptions | All avatars, badges, rank icons have descriptive labels |
 
@@ -608,7 +608,7 @@ Every animation has a `Reduce Motion` fallback:
 
 | Animation | Standard | Reduce Motion Fallback |
 |---|---|---|
-| KP count-up | Rolling number animation | Instant number change with brief accent highlight |
+| CP count-up | Rolling number animation | Instant number change with brief accent highlight |
 | Rank-up celebration | Scale + confetti + glow | Accent border highlight (0.2s) |
 | Streak flame | Looping flicker | Static flame icon |
 | Achievement unlock | Shatter + scale + glow | Cross-dissolve from locked to unlocked |
@@ -658,13 +658,13 @@ withAnimation(reduceMotion ? .none : .spring(response: 0.4)) {
 
 ```
 ┌────────────────────────────────┐
-│  "Klymb" title    [avatar] [🔔]│
+│  "Crest" title    [avatar] [🔔]│
 ├────────────────────────────────┤
 │                                │
 │  🔥 15-day streak              │
 │                                │
 │    ╭────────────────╮          │
-│    │   1,247 KP     │          │
+│    │   1,247 CP     │          │
 │    │   ▲ +89 today  │          │
 │    ╰────────────────╯          │
 │                                │
@@ -678,7 +678,7 @@ withAnimation(reduceMotion ? .none : .spring(response: 0.4)) {
 │  └───────────────────────────┘ │
 │                                │
 │  📊 Bangalore #12 (↑3)        │
-│  "142 KP to overtake @ravi"   │
+│  "142 CP to overtake @ravi"   │
 │                                │
 │  🎯 Daily Challenge [78%]     │
 │                                │
@@ -696,7 +696,7 @@ withAnimation(reduceMotion ? .none : .spring(response: 0.4)) {
 ```swift
 // In Colors.swift
 extension Color {
-    enum Klymb {
+    enum Crest {
         static let backgroundPrimary = Color("BackgroundPrimary")    // Asset catalog
         static let accentPrimary = Color("AccentPrimary")            // Asset catalog
         // ... all tokens mapped to asset catalog entries
@@ -705,7 +705,7 @@ extension Color {
 
 // Usage in views
 Text("1,247")
-    .foregroundStyle(Color.Klymb.accentPrimary)
+    .foregroundStyle(Color.Crest.accentPrimary)
     .font(.system(.largeTitle, design: .monospaced, weight: .bold))
 ```
 

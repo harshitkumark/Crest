@@ -8,7 +8,7 @@
 //   APNS_KEY_ID       — Apple Push key ID (10-char)
 //   APNS_TEAM_ID      — Apple Developer Team ID
 //   APNS_PRIVATE_KEY  — P8 private key (PEM, ES256)
-//   APNS_BUNDLE_ID    — App bundle ID (e.g. com.klymb.app)
+//   APNS_BUNDLE_ID    — App bundle ID (e.g. Harshit-kumar.crest)
 //   APNS_ENVIRONMENT  — "production" or "sandbox" (default: production)
 //   SUPABASE_URL       — Supabase project URL
 //   SUPABASE_SERVICE_ROLE_KEY — Service-role key for DB access

@@ -1,4 +1,4 @@
-# Klymb Points (KP) — Scoring Rules
+# Crest Points (CP) — Scoring Rules
 
 > **Version:** 0.1 (MVP)
 > **Last updated:** 2026-11-21
@@ -9,7 +9,7 @@
 
 ## 1. Philosophy
 
-KP is the single currency of competition in Klymb. Every point must be **earned through real activity**, **scored by the server**, and **recorded as an append-only ledger row**. The client never calculates or awards KP.
+CP is the single currency of competition in Crest. Every point must be **earned through real activity**, **scored by the server**, and **recorded as an append-only ledger row**. The client never calculates or awards CP.
 
 **Design goals:**
 - Reward consistency over one-off bursts
@@ -24,17 +24,17 @@ KP is the single currency of competition in Klymb. Every point must be **earned 
 
 ### 2.1 Per-Habit Scoring
 
-Each accepted activity earns KP based on the formula for its habit. All scoring happens inside `score_activity(activity_id)` on the server.
+Each accepted activity earns CP based on the formula for its habit. All scoring happens inside `score_activity(activity_id)` on the server.
 
 | Habit | Formula | Unit | Verified Multiplier | Manual Multiplier | Per-Habit Daily Cap | Notes |
 |---|---|---|---|---|---|---|
-| **Steps** | `floor(quantity / 1000) × 10` | count | 1.0× | N/A (no manual) | 150 KP | 15,000 steps = cap. Encourages walking without rewarding obsessive counting |
-| **Running** | `floor(quantity × 20)` | km | 1.0× | N/A (no manual) | 200 KP | 10 km = cap. Rewards distance, not time |
-| **Walking Distance** | `floor(quantity × 12)` | km | 1.0× | N/A (no manual) | 120 KP | 10 km = cap. Lower rate than running (lower intensity) |
-| **Workout** | `floor(quantity × 2)` | minutes | 1.0× | 0.5× | 120 KP (verified) / 40 KP (manual) | 60 min verified = cap. Manual capped much lower |
-| **Hydration** | `floor(quantity / 250) × 5` | ml | 1.0× | 0.5× | 40 KP (verified) / 20 KP (manual) | 2000ml = cap. Each glass (250ml) = 5 KP |
-| **Sleep** | `quality_score(quantity)` | hours | 1.0× | N/A (no manual) | 50 KP | See §2.2 for quality curve |
-| **Mindfulness** | `floor(quantity × 3)` | minutes | 1.0× | 0.5× | 45 KP (verified) / 15 KP (manual) | 15 min verified = cap |
+| **Steps** | `floor(quantity / 1000) × 10` | count | 1.0× | N/A (no manual) | 150 CP | 15,000 steps = cap. Encourages walking without rewarding obsessive counting |
+| **Running** | `floor(quantity × 20)` | km | 1.0× | N/A (no manual) | 200 CP | 10 km = cap. Rewards distance, not time |
+| **Walking Distance** | `floor(quantity × 12)` | km | 1.0× | N/A (no manual) | 120 CP | 10 km = cap. Lower rate than running (lower intensity) |
+| **Workout** | `floor(quantity × 2)` | minutes | 1.0× | 0.5× | 120 CP (verified) / 40 CP (manual) | 60 min verified = cap. Manual capped much lower |
+| **Hydration** | `floor(quantity / 250) × 5` | ml | 1.0× | 0.5× | 40 CP (verified) / 20 CP (manual) | 2000ml = cap. Each glass (250ml) = 5 CP |
+| **Sleep** | `quality_score(quantity)` | hours | 1.0× | N/A (no manual) | 50 CP | See §2.2 for quality curve |
+| **Mindfulness** | `floor(quantity × 3)` | minutes | 1.0× | 0.5× | 45 CP (verified) / 15 CP (manual) | 15 min verified = cap |
 
 > **⚠️ ASSUMPTION — All multipliers and caps are proposed defaults. Flag for founder approval before implementation.**
 
@@ -42,23 +42,23 @@ Each accepted activity earns KP based on the formula for its habit. All scoring 
 
 Sleep uses a bell curve to reward healthy amounts (7–9 hours) and penalize both too little and too much:
 
-| Sleep Duration | KP Awarded |
+| Sleep Duration | CP Awarded |
 |---|---|
-| < 4 hours | 0 KP |
-| 4–5 hours | 10 KP |
-| 5–6 hours | 25 KP |
-| 6–7 hours | 40 KP |
-| **7–8 hours** | **50 KP** (optimal) |
-| **8–9 hours** | **50 KP** (optimal) |
-| 9–10 hours | 35 KP |
-| 10–11 hours | 20 KP |
-| > 11 hours | 10 KP |
+| < 4 hours | 0 CP |
+| 4–5 hours | 10 CP |
+| 5–6 hours | 25 CP |
+| 6–7 hours | 40 CP |
+| **7–8 hours** | **50 CP** (optimal) |
+| **8–9 hours** | **50 CP** (optimal) |
+| 9–10 hours | 35 CP |
+| 10–11 hours | 20 CP |
+| > 11 hours | 10 CP |
 
 - Sleep is scored once per calendar day (user-local timezone)
 - If multiple sleep sessions exist, the **longest continuous session** crossing the user's night boundary (8 PM – 12 PM next day) is used
 - Naps are not scored separately in MVP
 
-> **⚠️ ASSUMPTION — The sleep scoring curve values are proposed. Founder may want to adjust the optimal window or KP values.**
+> **⚠️ ASSUMPTION — The sleep scoring curve values are proposed. Founder may want to adjust the optimal window or CP values.**
 
 ### 2.3 Verified vs Manual Multipliers
 
@@ -66,11 +66,11 @@ Sleep uses a bell curve to reward healthy amounts (7–9 hours) and penalize bot
 |---|---|---|
 | HealthKit sample, `wasUserEntered = false` | **Verified** | 1.0× |
 | HealthKit sample, `wasUserEntered = true` | **Unverified (manual via Health app)** | 0.5× |
-| Submitted via Klymb manual entry | **Unverified (manual)** | 0.5× |
+| Submitted via Crest manual entry | **Unverified (manual)** | 0.5× |
 
 - The 0.5× multiplier applies **before** the per-habit daily cap
 - Manual entries also have a **separate, lower daily cap** (see table in §2.1)
-- This means manual-only users earn significantly less KP per day, incentivizing HealthKit connection
+- This means manual-only users earn significantly less CP per day, incentivizing HealthKit connection
 
 > **⚠️ ASSUMPTION — 0.5× manual multiplier. Could be 0.6× or 0.4× depending on how much we want to penalize manual entries.**
 
@@ -80,22 +80,22 @@ Sleep uses a bell curve to reward healthy amounts (7–9 hours) and penalize bot
 
 ### 3.1 Per-Habit Daily Caps
 
-Each habit has a daily KP cap (see §2.1 table). Once a user reaches the cap for a habit on a given day, additional activities for that habit earn 0 KP for that day. The user is notified: "You've reached today's steps cap. Keep moving — it counts tomorrow!"
+Each habit has a daily CP cap (see §2.1 table). Once a user reaches the cap for a habit on a given day, additional activities for that habit earn 0 CP for that day. The user is notified: "You've reached today's steps cap. Keep moving — it counts tomorrow!"
 
 ### 3.2 Global Daily Cap
 
 | Cap | Value |
 |---|---|
-| **Global daily cap** | **500 KP** |
+| **Global daily cap** | **500 CP** |
 
 - Applies across all habits combined
 - If per-habit subtotals sum to more than 500, the last-scored activities are capped to bring the total to 500
 - Prevents any single user from running away with the leaderboard through extreme multi-habit gaming
 - Does **not** include streak bonuses or achievement rewards (those are separate)
 
-**Maximum theoretical daily KP breakdown (all verified):**
+**Maximum theoretical daily CP breakdown (all verified):**
 
-| Source | Max KP |
+| Source | Max CP |
 |---|---|
 | Steps (15K) | 150 |
 | Running (10 km) | 200 |
@@ -107,14 +107,14 @@ Each habit has a daily KP cap (see §2.1 table). Once a user reaches the cap for
 | **Sum before cap** | **725** |
 | **Global cap applied** | **500** |
 
-> **⚠️ ASSUMPTION — Global daily cap of 500 KP. This is a critical balance lever. Too low = frustrating for active users. Too high = leaderboard dominated by extreme athletes. Recommend playtesting with 400–600 range.**
+> **⚠️ ASSUMPTION — Global daily cap of 500 CP. This is a critical balance lever. Too low = frustrating for active users. Too high = leaderboard dominated by extreme athletes. Recommend playtesting with 400–600 range.**
 
 ### 3.3 Cap Interaction Rules
 
 1. Per-habit caps are checked **first**
 2. Global daily cap is checked **second** (after all per-habit caps are applied)
 3. Streak bonuses and achievement rewards are **exempt** from both caps
-4. Challenge reward KP is **exempt** from both caps
+4. Challenge reward CP is **exempt** from both caps
 5. Caps reset at **midnight in the user's local timezone**
 
 ---
@@ -123,13 +123,13 @@ Each habit has a daily KP cap (see §2.1 table). Once a user reaches the cap for
 
 ### 4.1 Qualifying Day
 
-A day qualifies for a streak if the user earned **≥ 50 KP** from **verified** activities on that calendar day (user-local timezone).
+A day qualifies for a streak if the user earned **≥ 50 CP** from **verified** activities on that calendar day (user-local timezone).
 
-> **⚠️ ASSUMPTION — 50 KP minimum from verified activities. This means roughly 5,000 steps OR 2.5 km run OR 25 min workout. Should be achievable but not trivially easy. Manual-only KP does NOT count toward streak qualification.**
+> **⚠️ ASSUMPTION — 50 CP minimum from verified activities. This means roughly 5,000 steps OR 2.5 km run OR 25 min workout. Should be achievable but not trivially easy. Manual-only CP does NOT count toward streak qualification.**
 
 ### 4.2 Streak Milestones & Bonuses
 
-| Streak Length | Bonus KP | Idempotency Key |
+| Streak Length | Bonus CP | Idempotency Key |
 |---|---|---|
 | 3 days | 25 | `streak:<user_id>:3` |
 | 7 days | 100 | `streak:<user_id>:7` |
@@ -164,7 +164,7 @@ A day qualifies for a streak if the user earned **≥ 50 KP** from **verified** 
 
 ### 5.1 Daily Challenges
 
-| Placement | Reward KP |
+| Placement | Reward CP |
 |---|---|
 | Completed target | 50 |
 | Top 3 | +100 bonus |
@@ -172,7 +172,7 @@ A day qualifies for a streak if the user earned **≥ 50 KP** from **verified** 
 
 ### 5.2 Weekly Challenges
 
-| Placement | Reward KP |
+| Placement | Reward CP |
 |---|---|
 | Completed target | 150 |
 | Top 3 | +300 bonus |
@@ -198,14 +198,14 @@ When an activity is flagged with high severity by the anti-cheat system:
    - `type` = `'revoke'`
    - `reason` = flag rule that triggered it
    - `idempotency_key` = `'revoke:flag:<flag_id>'`
-2. The user's visible KP decreases accordingly
-3. The user sees: "An activity has been flagged for review. KP adjusted pending review."
-4. If the flag is later dismissed (false positive), a `reinstate` ledger row restores the KP:
+2. The user's visible CP decreases accordingly
+3. The user sees: "An activity has been flagged for review. CP adjusted pending review."
+4. If the flag is later dismissed (false positive), a `reinstate` ledger row restores the CP:
    - `idempotency_key` = `'reinstate:flag:<flag_id>'`
 
 ### 6.2 Admin Adjustments
 
-Admins can manually adjust KP via ledger rows:
+Admins can manually adjust CP via ledger rows:
 
 - `type` = `'admin_adjust'`
 - `reason` = required text
@@ -228,14 +228,14 @@ Admins can manually adjust KP via ledger rows:
 | Rule | Detail |
 |---|---|
 | **Direction** | Always `floor()` (round down) |
-| **Precision** | KP values are integers (no fractional KP) |
+| **Precision** | CP values are integers (no fractional CP) |
 | **Applied when** | At formula evaluation time, before cap checks |
-| **Quantities** | Stored with original precision from HealthKit; rounding only affects KP output |
+| **Quantities** | Stored with original precision from HealthKit; rounding only affects CP output |
 
 Examples:
-- 7,432 steps → `floor(7432 / 1000) × 10` = `7 × 10` = **70 KP** (not 74.32)
-- 2.7 km run → `floor(2.7 × 20)` = `floor(54)` = **54 KP**
-- 850 ml water → `floor(850 / 250) × 5` = `3 × 5` = **15 KP** (not 17)
+- 7,432 steps → `floor(7432 / 1000) × 10` = `7 × 10` = **70 CP** (not 74.32)
+- 2.7 km run → `floor(2.7 × 20)` = `floor(54)` = **54 CP**
+- 850 ml water → `floor(850 / 250) × 5` = `3 × 5` = **15 CP** (not 17)
 
 ---
 
@@ -278,7 +278,7 @@ HealthKit data can arrive late (e.g., iPhone was offline, user opens app after a
 |---|---|
 | **Maximum sample age** | 7 days |
 | **Scoring** | Late samples are scored against the **day they occurred** (not the day they were synced) |
-| **Cap enforcement** | Caps are checked for the original day. If the day's cap was already hit, late samples earn 0 KP |
+| **Cap enforcement** | Caps are checked for the original day. If the day's cap was already hit, late samples earn 0 CP |
 | **Streak impact** | Late samples **can** retroactively qualify a past day for streak purposes, but only within the 7-day window |
 | **Leaderboard impact** | Leaderboard positions update on next refresh cycle |
 | **Rejection** | Samples older than 7 days are rejected with reason `'too_old'` |
@@ -290,7 +290,7 @@ HealthKit data can arrive late (e.g., iPhone was offline, user opens app after a
 
 ## 10. Ledger Row Structure
 
-Every KP change is a row in `kp_ledger`:
+Every CP change is a row in `kp_ledger`:
 
 ```sql
 kp_ledger (
@@ -304,7 +304,7 @@ kp_ledger (
                                                -- 'admin', 'anticheat'
     source_id       text,                      -- activity_id, challenge_id, achievement_id, etc.
     idempotency_key text not null unique,      -- prevents double-crediting
-    day_local       date not null,             -- the user-local day this KP belongs to
+    day_local       date not null,             -- the user-local day this CP belongs to
     metadata        jsonb,                     -- habit, formula details, reason, etc.
     created_at      timestamptz not null default now()
 )
@@ -318,7 +318,7 @@ kp_ledger (
 
 ### Scenario Table
 
-| # | Scenario | Habit | Quantity | Source | Day's Prior KP (habit) | Day's Prior KP (global) | Calculation | KP Earned | Notes |
+| # | Scenario | Habit | Quantity | Source | Day's Prior CP (habit) | Day's Prior CP (global) | Calculation | CP Earned | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Morning walk | Steps | 8,200 | HealthKit (verified) | 0 | 0 | `floor(8200/1000)×10` = 80 | **80** | Normal earn |
 | 2 | Afternoon walk | Steps | 4,500 | HealthKit (verified) | 80 | 80 | `floor(4500/1000)×10` = 40. Total = 120. Cap = 150. | **40** | Under cap |
@@ -331,18 +331,18 @@ kp_ledger (
 | 9 | Mindfulness | Mindfulness | 10 min | HealthKit (verified) | 0 | 349 | `floor(10×3)` = 30 | **30** | Normal earn |
 | 10 | Global cap hit | Steps | 10,000 | HealthKit (verified) | 0 | 480 | Would earn 100. Global cap: 500 − 480 = 20 remaining | **20** | Global cap applied |
 | 11 | Duplicate sample | Steps | 8,200 | HealthKit (verified) | 80 | 80 | Same `source_sample_id` as #1 → `ON CONFLICT DO NOTHING` | **0** | Duplicate rejected |
-| 12 | Streak bonus (day 7) | — | — | System | — | — | Milestone 7 → 100 KP | **100** | Exempt from caps |
+| 12 | Streak bonus (day 7) | — | — | System | — | — | Milestone 7 → 100 CP | **100** | Exempt from caps |
 | 13 | Challenge reward | — | — | System | — | — | Completed daily target → 50, plus top 3 → +100 | **150** | Exempt from caps |
 | 14 | Late sync (3 days old) | Running | 3.0 km | HealthKit (verified) | — | 200 (that day) | `floor(3.0×20)` = 60. Scored against original day. | **60** | Within 7-day window |
 | 15 | Too-old sample | Steps | 5,000 | HealthKit (verified) | — | — | Sample is 10 days old → rejected | **0** | Exceeds 7-day window |
-| 16 | Anti-cheat revoke | Steps | 50,000 | HealthKit (user-entered) | 150 | 400 | Flagged: impossible (50K steps in 1 hour). Revoke: −150 | **−150** | KP clawed back |
-| 17 | Achievement unlock | — | — | System | — | — | "Week Warrior" (7-day streak) → 100 KP | **100** | Exempt from caps |
+| 16 | Anti-cheat revoke | Steps | 50,000 | HealthKit (user-entered) | 150 | 400 | Flagged: impossible (50K steps in 1 hour). Revoke: −150 | **−150** | CP clawed back |
+| 17 | Achievement unlock | — | — | System | — | — | "Week Warrior" (7-day streak) → 100 CP | **100** | Exempt from caps |
 
 ### Detailed Walkthrough: "Ravi's Tuesday"
 
 Ravi is in Bangalore (IST, UTC+5:30). His Tuesday:
 
-| Time (IST) | Activity | Raw KP | After Habit Cap | After Global Cap | Running Total |
+| Time (IST) | Activity | Raw CP | After Habit Cap | After Global Cap | Running Total |
 |---|---|---|---|---|---|
 | 06:30 | Sleep: 7.8h (verified) | 50 | 50 (cap: 50) | 50 | **50** |
 | 07:00 | Morning run: 4.2 km (verified) | 84 | 84 (cap: 200) | 84 | **134** |
@@ -358,9 +358,9 @@ Ravi is in Bangalore (IST, UTC+5:30). His Tuesday:
 | — | 7-day streak bonus | 100 | — | Exempt | **528** |
 | — | Daily challenge completed (3rd place) | 150 | — | Exempt | **678** |
 
-**Day total: 428 KP (capped) + 100 (streak) + 150 (challenge) = 678 KP**
+**Day total: 428 CP (capped) + 100 (streak) + 150 (challenge) = 678 CP**
 
-Ravi's 428 KP from activities is under the 500 global cap, so no global cap was applied today. Had he done more, the global cap would have kicked in at 500.
+Ravi's 428 CP from activities is under the 500 global cap, so no global cap was applied today. Had he done more, the global cap would have kicked in at 500.
 
 ---
 
@@ -368,28 +368,28 @@ Ravi's 428 KP from activities is under the 500 global cap, so no global cap was 
 
 | # | Assumption | Proposed Value | Alternatives to Consider |
 |---|---|---|---|
-| A1 | Steps KP formula | 10 KP per 1,000 steps | 8 or 12 per 1,000 |
-| A2 | Steps daily cap | 150 KP (15K steps) | 100 (10K) or 200 (20K) |
-| A3 | Running KP formula | 20 KP per km | 15 or 25 per km |
-| A4 | Running daily cap | 200 KP (10 km) | 150 or 250 |
-| A5 | Walking KP formula | 12 KP per km | 10 or 15 per km |
-| A6 | Walking daily cap | 120 KP (10 km) | 100 or 150 |
-| A7 | Workout KP formula | 2 KP per minute | 1.5 or 2.5 per minute |
-| A8 | Workout daily cap | 120 KP / 40 KP manual | 100/30 or 150/50 |
-| A9 | Hydration KP formula | 5 KP per 250ml | 4 or 6 per 250ml |
-| A10 | Hydration daily cap | 40 KP / 20 KP manual | 30/15 or 50/25 |
-| A11 | Sleep scoring curve | Bell curve, 50 KP max | Flat 40 KP for 6–9h |
-| A12 | Mindfulness KP formula | 3 KP per minute | 2 or 4 per minute |
-| A13 | Mindfulness daily cap | 45 KP / 15 KP manual | 30/10 or 60/20 |
+| A1 | Steps CP formula | 10 CP per 1,000 steps | 8 or 12 per 1,000 |
+| A2 | Steps daily cap | 150 CP (15K steps) | 100 (10K) or 200 (20K) |
+| A3 | Running CP formula | 20 CP per km | 15 or 25 per km |
+| A4 | Running daily cap | 200 CP (10 km) | 150 or 250 |
+| A5 | Walking CP formula | 12 CP per km | 10 or 15 per km |
+| A6 | Walking daily cap | 120 CP (10 km) | 100 or 150 |
+| A7 | Workout CP formula | 2 CP per minute | 1.5 or 2.5 per minute |
+| A8 | Workout daily cap | 120 CP / 40 CP manual | 100/30 or 150/50 |
+| A9 | Hydration CP formula | 5 CP per 250ml | 4 or 6 per 250ml |
+| A10 | Hydration daily cap | 40 CP / 20 CP manual | 30/15 or 50/25 |
+| A11 | Sleep scoring curve | Bell curve, 50 CP max | Flat 40 CP for 6–9h |
+| A12 | Mindfulness CP formula | 3 CP per minute | 2 or 4 per minute |
+| A13 | Mindfulness daily cap | 45 CP / 15 CP manual | 30/10 or 60/20 |
 | A14 | Manual multiplier | 0.5× | 0.4× or 0.6× |
-| A15 | Global daily cap | 500 KP | 400 or 600 |
-| A16 | Streak qualifying threshold | 50 KP from verified | 30 or 75 |
+| A15 | Global daily cap | 500 CP | 400 or 600 |
+| A16 | Streak qualifying threshold | 50 CP from verified | 30 or 75 |
 | A17 | Streak freeze per week | 1 | 0 or 2 |
 | A18 | Late-sync window | 7 days | 3 or 14 days |
-| A19 | Daily challenge: completion reward | 50 KP | 30 or 75 |
-| A20 | Daily challenge: top 3 bonus | 100 KP | 75 or 150 |
-| A21 | Weekly challenge: completion reward | 150 KP | 100 or 200 |
-| A22 | Weekly challenge: top 3 bonus | 300 KP | 200 or 400 |
+| A19 | Daily challenge: completion reward | 50 CP | 30 or 75 |
+| A20 | Daily challenge: top 3 bonus | 100 CP | 75 or 150 |
+| A21 | Weekly challenge: completion reward | 150 CP | 100 or 200 |
+| A22 | Weekly challenge: top 3 bonus | 300 CP | 200 or 400 |
 | A23 | No retroactive streak break on revoke | Yes (simpler) | Retroactive break (complex) |
 | A24 | Frozen day doesn't count toward milestone | Yes | Frozen day counts |
 | A25 | Streak bonus re-earn on rebuild | New cycle (v2, v3...) | One-time only ever |

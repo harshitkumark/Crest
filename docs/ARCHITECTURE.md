@@ -1,4 +1,4 @@
-# Klymb — System Architecture
+# Crest — System Architecture
 
 > **Version:** 0.1 (MVP)
 > **Last updated:** 2026-11-21
@@ -103,7 +103,7 @@ erDiagram
 | Table | Purpose | RLS | Key Columns |
 |---|---|---|---|
 | `activities` | Submitted activity samples | Own rows read-only (insert via RPC only) | id, user_id, habit_id, quantity, started_at, ended_at, source, source_sample_id, was_user_entered, device_info, verification_status, created_at |
-| `kp_ledger` | Append-only KP journal | Own rows read-only (insert via functions only) | id, user_id, amount, type, source_type, source_id, idempotency_key (unique), day_local, metadata, created_at |
+| `kp_ledger` | Append-only CP journal | Own rows read-only (insert via functions only) | id, user_id, amount, type, source_type, source_id, idempotency_key (unique), day_local, metadata, created_at |
 | `activity_flags` | Anti-cheat flags | Admin only (users see flag status via activity view) | id, activity_id, rule, severity, status, resolved_by, resolved_at, created_at |
 
 #### Streak & Achievement Tables
@@ -146,8 +146,8 @@ erDiagram
 
 | View | Purpose | Refresh Strategy |
 |---|---|---|
-| `user_kp_total` | Total KP per user (SUM of ledger) | Regular view (computed on query) |
-| `user_daily_kp` | Today's KP breakdown by habit | Regular view |
+| `user_kp_total` | Total CP per user (SUM of ledger) | Regular view (computed on query) |
+| `user_daily_kp` | Today's CP breakdown by habit | Regular view |
 | `user_trust_score` | Trust score per user | Regular view |
 | `leaderboard_daily` | Daily leaderboard | Materialized view, refreshed every 5 min |
 | `leaderboard_weekly` | Weekly leaderboard | Materialized view, refreshed every 15 min |
@@ -160,7 +160,7 @@ erDiagram
 | `activities` | `(user_id, source_sample_id)` UNIQUE | Deduplication |
 | `activities` | `(user_id, habit_id, started_at)` | Daily cap queries |
 | `kp_ledger` | `(idempotency_key)` UNIQUE | Idempotent scoring |
-| `kp_ledger` | `(user_id, day_local)` | Daily KP sums |
+| `kp_ledger` | `(user_id, day_local)` | Daily CP sums |
 | `kp_ledger` | `(user_id, type)` | Filtering by type |
 | `profiles` | `(username)` UNIQUE | Username lookups |
 | `profiles` | `(city_id)` | City leaderboards |
@@ -240,7 +240,7 @@ sequenceDiagram
         App->>Q: Update queue (remove accepted/duplicate, retry rejected)
     end
 
-    App->>App: Update UI with new KP
+    App->>App: Update UI with new CP
 ```
 
 **Within `submit_activities` (single transaction):**
@@ -270,7 +270,7 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     A["Activity accepted"] --> B["Lookup habit formula"]
-    B --> C["Calculate raw KP"]
+    B --> C["Calculate raw CP"]
     C --> D{"Source verified?"}
     D -->|Yes| E["Apply 1.0× multiplier"]
     D -->|No| F["Apply 0.5× manual multiplier"]
@@ -281,11 +281,11 @@ flowchart TD
     H -->|No| J["Cap to remaining = cap − already_earned"]
     J --> I
     I --> K{"Under global cap?"}
-    K -->|Yes| L["Final KP amount"]
+    K -->|Yes| L["Final CP amount"]
     K -->|No| M["Cap to 500 − day_total"]
     M --> L
     L --> N["INSERT kp_ledger\n(idempotency_key = 'earn:activity_id')"]
-    N --> O["Return KP earned"]
+    N --> O["Return CP earned"]
 ```
 
 **Cap query (pseudo-SQL):**
@@ -360,7 +360,7 @@ CREATE INDEX ON leaderboard_daily (global_rank);
 
 ### Team Leaderboard
 
-Derived from individual leaderboard by aggregating team member KP:
+Derived from individual leaderboard by aggregating team member CP:
 
 ```sql
 -- Team daily leaderboard (derived query in RPC, not separate mat view)
@@ -463,7 +463,7 @@ APNS_ENVIRONMENT = production
 APNS_KEY_ID=...
 APNS_TEAM_ID=...
 APNS_PRIVATE_KEY=...   # .p8 file contents
-APNS_BUNDLE_ID=Harshit-kumar.klymb
+APNS_BUNDLE_ID=Harshit-kumar.crest
 ```
 
 ### Migration Strategy
@@ -494,7 +494,7 @@ supabase db push --linked  (prod, manual with checklist)
 ### 9.1 Module Layout
 
 ```
-klymb/
+Crest/
 ├── App/
 │   ├── klymbApp.swift              # @main entry, root scene
 │   ├── AppEnvironment.swift         # Reads xcconfig values

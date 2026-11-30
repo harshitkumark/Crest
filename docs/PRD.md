@@ -1,4 +1,4 @@
-# Klymb — Product Requirements Document
+# Crest — Product Requirements Document
 
 > **Version:** 0.1 (MVP)
 > **Last updated:** 2026-11-21
@@ -8,7 +8,7 @@
 
 ## 1. Vision
 
-Klymb is a **competitive lifestyle gaming platform** that turns real-world healthy habits into a city-level, team, and global competition. Users earn **Klymb Points (KP)** for verified activities — steps, runs, workouts, hydration, sleep, mindfulness — and climb leaderboards to prove they live the most active lifestyle in their city.
+Crest is a **competitive lifestyle gaming platform** that turns real-world healthy habits into a city-level, team, and global competition. Users earn **Crest Points (CP)** for verified activities — steps, runs, workouts, hydration, sleep, mindfulness — and climb leaderboards to prove they live the most active lifestyle in their city.
 
 It is **not a health app**. It is a **game powered by health data**. The aesthetic is premium dark gaming, the tone is competitive and rewarding, and the core emotion is "I need to beat that person above me."
 
@@ -35,7 +35,7 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 ```
 ┌─────────────────────────────────────────────────────┐
 │                                                     │
-│   DO HABITS ──▶ EARN KP ──▶ CLIMB RANKS ──▶        │
+│   DO HABITS ──▶ EARN CP ──▶ CLIMB RANKS ──▶        │
 │        ▲                                    │       │
 │        │        ◀── COMPETE ◀── COMPARE ◀───┘       │
 │        │                                            │
@@ -45,9 +45,9 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 ```
 
 1. **Do habits** — walk, run, work out, drink water, sleep, meditate. Tracked via HealthKit (auto) or manual entry.
-2. **Earn KP** — Server scores activities using published formulas. Verified (HealthKit) activities earn more than manual entries.
+2. **Earn CP** — Server scores activities using published formulas. Verified (HealthKit) activities earn more than manual entries.
 3. **Climb ranks** — Daily, weekly, all-time leaderboards scoped to city, friends, team, and global.
-4. **Compare & compete** — See who's above you, get "X KP to overtake" nudges, join daily/weekly challenges.
+4. **Compare & compete** — See who's above you, get "X CP to overtake" nudges, join daily/weekly challenges.
 5. **Come back** — Streaks, streak freezes, achievements, and push notifications ("You just got overtaken!") drive daily retention.
 
 ---
@@ -63,21 +63,21 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 | F3 | **City assignment** — Pick from seeded cities during onboarding. One change allowed per 30 days. | Profile |
 | F4 | **Habit selection** — Choose which habits to track (steps, running, walking distance, workout, hydration, sleep, mindfulness). | Core |
 | F5 | **HealthKit integration** — Anchored queries for new samples. Background delivery. Source and device metadata captured. `HKWasUserEntered` flag captured. | Core |
-| F6 | **Manual entry** — Quick-log for water, workout, mindfulness. Clearly labeled as "unverified." Lower KP rate. | Core |
+| F6 | **Manual entry** — Quick-log for water, workout, mindfulness. Clearly labeled as "unverified." Lower CP rate. | Core |
 | F7 | **Activity sync service** — Local queue, batch submission (up to 500), retry with backoff, idempotent, background refresh. | Core |
-| F8 | **KP scoring engine** — Server-side only. Per-habit formulas, per-habit daily caps, global daily cap, manual multiplier, verified multiplier. Append-only ledger. | Core |
+| F8 | **CP scoring engine** — Server-side only. Per-habit formulas, per-habit daily caps, global daily cap, manual multiplier, verified multiplier. Append-only ledger. | Core |
 | F9 | **Streaks** — Daily streak for qualifying days. Streak bonuses at milestones (7, 30, 100 days). Streak freeze (1 free per week, MVP). | Engagement |
 | F10 | **Leaderboards** — Daily, weekly, all-time. Scoped: city, friends, team, global. Paginated. Pinned "my row." Rank change indicators. | Competition |
-| F11 | **Teams** — Create or join a team (max 20 members MVP). Team leaderboard (sum of member KP). Team name, avatar. Invite by share link/username. Team chat is post-MVP. | Competition |
-| F12 | **Daily & weekly challenges** — Auto-generated. Join/leave. Progress tracking. Reward KP on completion. Results screen with standings. | Engagement |
-| F13 | **Achievements** — Catalog of unlockable badges (first activity, streak milestones, KP thresholds, first top-10 city rank, challenge winner). Grid display with locked/unlocked states. | Engagement |
+| F11 | **Teams** — Create or join a team (max 20 members MVP). Team leaderboard (sum of member CP). Team name, avatar. Invite by share link/username. Team chat is post-MVP. | Competition |
+| F12 | **Daily & weekly challenges** — Auto-generated. Join/leave. Progress tracking. Reward CP on completion. Results screen with standings. | Engagement |
+| F13 | **Achievements** — Catalog of unlockable badges (first activity, streak milestones, CP thresholds, first top-10 city rank, challenge winner). Grid display with locked/unlocked states. | Engagement |
 | F14 | **Friends** — Search by username, send/accept/decline requests, friends list, remove, block. Friend profile sheet (limited public fields). | Social |
 | F15 | **Push notifications** — Overtaken on leaderboard, challenge ending soon, streak at risk, achievement unlocked, friend request. Per-type preferences. Quiet hours. | Engagement |
 | F16 | **Anti-cheat (server)** — Impossible value detection, duplicate submission prevention, rate limiting, manual-entry caps, activity flagging, trust score. | Integrity |
 | F17 | **Account deletion & data export** — Full GDPR/Indian data protection compliance. JSON export with 24h signed URL. Cascading delete with ledger anonymization. | Privacy |
 | F18 | **Settings** — Account, notification preferences, connected sources, HealthKit permission status, privacy (export/delete), legal links, app version, logout. | Utility |
 | F19 | **Offline resilience** — Offline banner, cached last-known data, retry policies, error mapping, session-expiry handling, force-update gate. | Reliability |
-| F20 | **Home screen** — Today's KP (animated count-up), streak display, daily goal ring, per-habit progress cards, city rank with overtake nudge, active challenge card. | UI |
+| F20 | **Home screen** — Today's CP (animated count-up), streak display, daily goal ring, per-habit progress cards, city rank with overtake nudge, active challenge card. | UI |
 | F21 | **Onboarding flow** — Username → display name → avatar → city → habits → HealthKit permission → notification permission. Progress indicator, resumable. | UX |
 
 ### 4.2 Post-MVP Features
@@ -85,19 +85,19 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 | # | Feature | Notes |
 |---|---------|-------|
 | P1 | **Photo avatar upload** | Camera/gallery, cropped, stored in Supabase Storage |
-| P2 | **Earned cosmetics** | Frames, badges, skins unlocked by achievements or KP milestones |
+| P2 | **Earned cosmetics** | Frames, badges, skins unlocked by achievements or CP milestones |
 | P3 | **Team chat** | In-team messaging |
 | P4 | **Custom challenges** | User-created challenges shared with friends or team |
 | P5 | **Community challenges** | City-wide or global challenges with large participation |
 | P6 | **Monetization** | Freemium model — free core, premium for: extra streak freezes, cosmetic shop, advanced analytics, ad-free |
 | P7 | **iPad support** | Responsive layouts for iPad |
 | P8 | **Android** | Full Android client |
-| P9 | **Referral system** | Invite friends for bonus KP (capped, anti-abuse) |
+| P9 | **Referral system** | Invite friends for bonus CP (capped, anti-abuse) |
 | P10 | **Rank tiers & seasons** | Bronze/Silver/Gold/Diamond ranks, seasonal resets |
 | P11 | **Location-verified activities** | GPS-verified runs for higher trust multiplier |
 | P12 | **Social feed / activity feed** | See friends' recent achievements and milestones |
-| P13 | **Apple Watch companion** | Complication showing today's KP and streak |
-| P14 | **Widgets** | iOS home screen widgets for KP, streak, rank |
+| P13 | **Apple Watch companion** | Complication showing today's CP and streak |
+| P14 | **Widgets** | iOS home screen widgets for CP, streak, rank |
 | P15 | **Multi-language** | Hindi, regional languages |
 | P16 | **Advanced analytics** | Personal trends, weekly reports, habit correlations |
 
@@ -129,7 +129,7 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 | `created_at` | timestamp | Never | Internal |
 | `city_changed_at` | timestamp | Auto | Internal |
 
-- Username: 3–20 chars, lowercase alphanumeric + underscores, no leading/trailing underscores, unique, blocklist (admin, klymb, support, help, official, etc.)
+- Username: 3–20 chars, lowercase alphanumeric + underscores, no leading/trailing underscores, unique, blocklist (admin, crest, support, help, official, etc.)
 - Auto-generated on signup: `user_` + 6 random alphanumeric chars
 - Display name: 1–30 chars, trimmed
 - **Never exposed:** email, auth provider, raw activity data, trust score
@@ -144,7 +144,7 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 
 ### F4 — Habits
 
-| Habit Key | Display Name | Unit | HealthKit Type | Manual Allowed | Daily KP Cap |
+| Habit Key | Display Name | Unit | HealthKit Type | Manual Allowed | Daily CP Cap |
 |---|---|---|---|---|---|
 | `steps` | Steps | count | HKQuantityTypeIdentifier.stepCount | No | Defined in KP_RULES |
 | `running` | Running | km | HKQuantityTypeIdentifier.distanceWalkingRunning (filtered by workout) | No | Defined in KP_RULES |
@@ -181,9 +181,9 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
   - **Workout:** type picker + duration (minutes)
   - **Mindfulness:** 5, 10, 15, 20, custom minutes
 - Clearly labeled as "Manual" / "Unverified" in UI
-- Shows estimated KP preview (labeled as estimate, server authoritative)
+- Shows estimated CP preview (labeled as estimate, server authoritative)
 - Submitted through the same sync queue as `source = 'manual'`
-- Subject to lower KP multiplier (defined in KP_RULES)
+- Subject to lower CP multiplier (defined in KP_RULES)
 - Subject to stricter daily caps (defined in KP_RULES)
 
 ### F7 — Activity Sync Service
@@ -198,24 +198,24 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 8. **Idempotent:** safe to resend (server deduplicates by `source_sample_id`)
 9. Sync state exposed to UI: idle / syncing / error / last synced timestamp
 
-### F8 — KP Scoring Engine
+### F8 — CP Scoring Engine
 
 > Full formulas defined in `docs/KP_RULES.md` (P0.2)
 
 **Key principles:**
 - All scoring happens **server-side** in Postgres functions
-- KP changes are **append-only ledger rows**, never balance updates
+- CP changes are **append-only ledger rows**, never balance updates
 - Every ledger row has an `idempotency_key` preventing double-credit
 - Per-habit daily caps prevent gaming any single habit
 - Global daily cap prevents unreasonable totals
 - Manual entries earn at a **lower multiplier** than verified entries
-- Re-scoring the same activity is idempotent (no additional KP)
+- Re-scoring the same activity is idempotent (no additional CP)
 
 ### F9 — Streaks
 
-- A **qualifying day** = earned ≥ X KP from verified activities (threshold in KP_RULES)
+- A **qualifying day** = earned ≥ X CP from verified activities (threshold in KP_RULES)
 - Current streak = consecutive qualifying days (user-local timezone)
-- Streak bonuses: KP awards at milestones (7, 30, 100 days) via ledger rows
+- Streak bonuses: CP awards at milestones (7, 30, 100 days) via ledger rows
 - **Streak freeze:** 1 free per week in MVP. Consumes automatically if a day is missed. Resets weekly.
 - Streak displayed prominently on Home with flame animation
 - Longest streak tracked for profile/achievements
@@ -230,8 +230,8 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 - Implemented via materialized views or incremental aggregate table (decided in ARCHITECTURE.md)
 - Refreshed on a schedule via `pg_cron` (e.g., every 5 minutes for daily, every 15 for weekly)
 - **Excludes** users with active high-severity anti-cheat flags
-- RPC: `get_leaderboard(scope, period, city_id, limit, offset)` → rank, username, avatar, KP
-- RPC: `get_my_rank(scope, period, city_id)` → user's rank, KP, distance to next rank
+- RPC: `get_leaderboard(scope, period, city_id, limit, offset)` → rank, username, avatar, CP
+- RPC: `get_my_rank(scope, period, city_id)` → user's rank, CP, distance to next rank
 - Paginated (20 per page default)
 - "My row" always pinned at the bottom of the UI regardless of scroll position
 - Rank change indicators (↑3, ↓1, NEW) comparing to previous period snapshot
@@ -243,13 +243,13 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 | **Team size** | 2–20 members (MVP) |
 | **Creation** | Any user can create one team; a user can be in only one team at a time |
 | **Joining** | Via invite link (shareable) or by username search + request |
-| **Team leaderboard** | Sum of all member KP for the period |
+| **Team leaderboard** | Sum of all member CP for the period |
 | **Team profile** | Team name (unique, 3–24 chars), preset avatar, city (majority or creator's), member count |
 | **Roles** | Owner (creator), Member. Owner can remove members, disband team |
 | **Leaving** | Members can leave anytime. Owner must transfer or disband |
 
 - Team leaderboard is a separate scope in `get_leaderboard`
-- Team KP = SUM of member KP (derived, never stored separately)
+- Team CP = SUM of member CP (derived, never stored separately)
 - **Post-MVP:** team chat, team challenges, team cosmetics
 
 ### F12 — Challenges
@@ -260,16 +260,16 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 | **Weekly** | Monday–Sunday | "Run 20 km this week" |
 
 - Auto-generated by `pg_cron` jobs (create daily challenges at midnight UTC, weekly on Monday)
-- Each challenge: type, habit filter, target quantity, start/end, reward KP, status (upcoming/active/completed)
+- Each challenge: type, habit filter, target quantity, start/end, reward CP, status (upcoming/active/completed)
 - Users join/leave before challenge starts (or within first 25% of duration)
 - Progress tracked from scored activities matching the habit filter
-- `finalize_challenge` (server-only, via cron) freezes results and awards KP to top N (1st, 2nd, 3rd + all who hit target)
+- `finalize_challenge` (server-only, via cron) freezes results and awards CP to top N (1st, 2nd, 3rd + all who hit target)
 - Ties broken by earliest completion time
 - **Post-MVP:** community challenges, custom user-created challenges
 
 ### F13 — Achievements
 
-| Achievement | Condition | KP Reward |
+| Achievement | Condition | CP Reward |
 |---|---|---|
 | First Steps | Submit first activity | 50 |
 | Week Warrior | 7-day streak | 100 |
@@ -285,7 +285,7 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 | Night Owl | Log mindfulness after 10 PM for 7 days | 75 |
 
 - Server evaluates unlocks after scoring
-- KP rewards via idempotent ledger rows (`'achievement:<achievement_id>:<user_id>'`)
+- CP rewards via idempotent ledger rows (`'achievement:<achievement_id>:<user_id>'`)
 - Catalog readable by all authenticated users; user_achievements scoped to own rows
 - UI: grid with locked (greyed, silhouette) and unlocked (color, glow animation) states
 
@@ -296,8 +296,8 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 - **States:** none, pending_sent, pending_received, friends, blocked
 - **Remove:** unfriend (both sides lose the connection)
 - **Block:** removes friendship + prevents future requests + hides from search
-- **Friend profile sheet:** username, display name, avatar, city, rank, total KP — never email or raw activity data
-- **Friends leaderboard scope** — see only friends' KP
+- **Friend profile sheet:** username, display name, avatar, city, rank, total CP — never email or raw activity data
+- **Friends leaderboard scope** — see only friends' CP
 - Request badge on tab bar (count of pending received requests)
 
 ### F15 — Push Notifications
@@ -307,11 +307,11 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 | Overtaken | "🔥 @ravi just passed you on the Bangalore leaderboard!" | Compete tab |
 | Challenge ending | "⏰ 'Walk 10K' challenge ends in 2 hours. You're in 3rd!" | Challenges tab |
 | Streak at risk | "😱 Your 15-day streak is at risk! Log an activity before midnight." | Home tab |
-| Achievement unlocked | "🏆 You earned 'Week Warrior'! 100 KP added." | Profile → Achievements |
+| Achievement unlocked | "🏆 You earned 'Week Warrior'! 100 CP added." | Profile → Achievements |
 | Friend request | "👋 @priya wants to be your friend" | Friends tab |
 | Team invite | "🤝 You've been invited to join 'Bangalore Beasts'" | Teams |
 
-- **Contextual permission prompt** — asked after user has seen value (e.g., after first KP earn), not on first launch
+- **Contextual permission prompt** — asked after user has seen value (e.g., after first CP earn), not on first launch
 - Per-type toggle in Settings
 - Quiet hours (default 10 PM – 7 AM, user-configurable)
 - APNs token-based auth (.p8 key)
@@ -325,7 +325,7 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 - **Impossible value detection** — max steps/hour, max running speed, etc.
 - **Duplicate prevention** — `source_sample_id` dedup index + idempotency keys
 - **Rate limiting** — max 60 `submit_activities` calls/hour per user
-- **Manual entry caps** — lower KP rate + stricter daily cap
+- **Manual entry caps** — lower CP rate + stricter daily cap
 - **Activity flagging** — `activity_flags` table with severity levels
 - **Trust score** — derived view, affects leaderboard eligibility
 - **Burst detection** — abnormal submission patterns
@@ -335,7 +335,7 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 ### F17 — Account Deletion & Data Export
 
 - **Export:** `request_data_export` → JSON file (profile, habits, activities, ledger) in private Storage bucket → signed URL valid 24h → emailed or shown in-app
-- **Delete:** double confirmation ("Type DELETE to confirm") → `delete_account` → auth user deleted, cascading cleanup, ledger rows anonymized (user_id nulled, KP preserved for leaderboard integrity or removed — per final decision)
+- **Delete:** double confirmation ("Type DELETE to confirm") → `delete_account` → auth user deleted, cascading cleanup, ledger rows anonymized (user_id nulled, CP preserved for leaderboard integrity or removed — per final decision)
 - Compliant with Indian data protection requirements and Apple App Store guidelines
 - Triggered from Settings → Privacy
 
@@ -382,7 +382,7 @@ Settings
 │  🔥 15-day streak           │
 │                              │
 │      ╭─────────╮            │
-│      │  1,247  │  KP today  │
+│      │  1,247  │  CP today  │
 │      │  ▲ +89  │            │
 │      ╰─────────╯            │
 │                              │
@@ -392,7 +392,7 @@ Settings
 │  ● Sleep      7.2h ✓        │
 │                              │
 │  📊 Bangalore #12 (↑3)      │
-│  "142 KP to overtake @ravi" │
+│  "142 CP to overtake @ravi" │
 │                              │
 │  🎯 Daily: Walk 10K [78%]   │
 └──────────────────────────────┘
@@ -414,7 +414,7 @@ Settings
 - Progress indicator (dots or bar)
 - Back navigation at every step
 - **Resumable** — if app is killed mid-onboarding, resume from last completed step
-- Notification permission requested later (after first KP earn, not during onboarding)
+- Notification permission requested later (after first CP earn, not during onboarding)
 
 ---
 
@@ -493,10 +493,10 @@ These are explicitly **out of scope** for the MVP:
 
 > These require founder input before or during implementation:
 
-1. **KP formula specifics** — exact multipliers and caps per habit → defined in P0.2 (KP_RULES.md)
+1. **CP formula specifics** — exact multipliers and caps per habit → defined in P0.2 (KP_RULES.md)
 2. **Anti-cheat thresholds** — exact numeric limits per habit → defined in P0.3 (ANTI_CHEAT.md)
 3. **Leaderboard refresh frequency** — 5 min vs 15 min vs realtime → decided in P0.4 (ARCHITECTURE.md)
-4. **Streak qualifying threshold** — minimum KP from verified activities to count a day → defined in P0.2
+4. **Streak qualifying threshold** — minimum CP from verified activities to count a day → defined in P0.2
 5. **Team size limit** — 20 for MVP, revisit based on usage
 6. **Challenge reward distribution** — top 3 only, or all who complete? → defined in P0.2
 7. **Ledger anonymization vs deletion** on account delete — anonymize (preserve leaderboard integrity) or hard delete?
