@@ -3,7 +3,7 @@
 > **Version:** 0.1 (MVP)
 > **Last updated:** 2026-11-21
 > **Status:** Draft — awaiting founder approval
-> **Depends on:** [PRD.md](./PRD.md), [KP_RULES.md](./KP_RULES.md), [ANTI_CHEAT.md](./ANTI_CHEAT.md)
+> **Depends on:** [PRD.md](./PRD.md), [CP_RULES.md](./CP_RULES.md), [ANTI_CHEAT.md](./ANTI_CHEAT.md)
 
 ---
 

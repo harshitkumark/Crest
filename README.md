@@ -53,7 +53,7 @@ Designed around a **Deep Obsidian & Burnt Ember** visual language built for 6 AM
 | [Product Requirements](./docs/PRD.md) | MVP scope, user flows, feature specs |
 | [System Architecture](./docs/ARCHITECTURE.md) | Data model, RPC contracts, iOS MVVM + DI structure |
 | [Design System](./docs/DESIGN_SYSTEM.md) | Typography scale, motion principles, haptics, accessibility standards |
-| [CP Scoring Rules](./docs/KP_RULES.md) | Point formulas, manual multipliers, daily caps |
+| [CP Scoring Rules](./docs/CP_RULES.md) | Point formulas, manual multipliers, daily caps |
 | [Anti-Cheat Model](./docs/ANTI_CHEAT.md) | Anomaly thresholds, trust scores, rate limits |
 | [Build Progress](./PROGRESS.md) | Complete phase-by-phase delivery status |
 | [Engineering Rules](./AGENTS.md) | Strict ledger, security, and iOS rules |

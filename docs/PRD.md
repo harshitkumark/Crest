@@ -200,7 +200,7 @@ It is **not a health app**. It is a **game powered by health data**. The aesthet
 
 ### F8 — CP Scoring Engine
 
-> Full formulas defined in `docs/KP_RULES.md` (P0.2)
+> Full formulas defined in `docs/CP_RULES.md` (P0.2)
 
 **Key principles:**
 - All scoring happens **server-side** in Postgres functions
@@ -493,7 +493,7 @@ These are explicitly **out of scope** for the MVP:
 
 > These require founder input before or during implementation:
 
-1. **CP formula specifics** — exact multipliers and caps per habit → defined in P0.2 (KP_RULES.md)
+1. **CP formula specifics** — exact multipliers and caps per habit → defined in P0.2 (CP_RULES.md)
 2. **Anti-cheat thresholds** — exact numeric limits per habit → defined in P0.3 (ANTI_CHEAT.md)
 3. **Leaderboard refresh frequency** — 5 min vs 15 min vs realtime → decided in P0.4 (ARCHITECTURE.md)
 4. **Streak qualifying threshold** — minimum CP from verified activities to count a day → defined in P0.2

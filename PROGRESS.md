@@ -10,7 +10,7 @@
 | Task | Status | Description |
 |---|---|---|
 | P0.1 PRD | Done | Product requirements (`docs/PRD.md`) |
-| P0.2 CP Rules | Done | Scoring formulas, caps, worked examples (`docs/KP_RULES.md`) |
+| P0.2 CP Rules | Done | Scoring formulas, caps, worked examples (`docs/CP_RULES.md`) |
 | P0.3 Anti-Cheat | Done | Threat model, detection rules, thresholds (`docs/ANTI_CHEAT.md`) |
 | P0.4 Architecture | Done | System architecture, data model, iOS architecture (`docs/ARCHITECTURE.md`) |
 | P0.5 Design System | Done | Visual tokens, components, accessibility (`docs/DESIGN_SYSTEM.md`) |

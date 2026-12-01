@@ -3,7 +3,7 @@
 > **Version:** 0.1 (MVP)
 > **Last updated:** 2026-11-21
 > **Status:** Draft — awaiting founder approval
-> **Depends on:** [PRD.md](./PRD.md), [KP_RULES.md](./KP_RULES.md)
+> **Depends on:** [PRD.md](./PRD.md), [CP_RULES.md](./CP_RULES.md)
 
 ---
 
@@ -71,7 +71,7 @@
 | T2-R6 | Manual mindfulness duration | Single manual mindfulness > 120 minutes | MEDIUM |
 
 **Server-Side Enforcement:**
-- Per-habit manual daily caps (defined in KP_RULES.md) are the **primary defense**
+- Per-habit manual daily caps (defined in CP_RULES.md) are the **primary defense**
 - T2-R1, T2-R3: Flag for review; do not auto-revoke (caps already limit damage)
 - T2-R4 to T2-R6: Reject at `submit_activities` with reason `'exceeds_manual_limit'`
 
